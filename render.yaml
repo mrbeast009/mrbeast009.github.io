@@ -1,0 +1,15 @@
+# Render blueprint. Render reads this file when you make a Blueprint instance
+# from the GitHub repo, so the build and start commands need no typing.
+services:
+  - type: web
+    name: global-tape
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: 22.14.0

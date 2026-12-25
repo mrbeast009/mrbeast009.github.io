@@ -8,7 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PORT = Number(process.env.PORT) || 8787;
-const HOST = '127.0.0.1';
+// On a host the server must listen on all addresses. Local use stays on 127.0.0.1.
+const HOST = process.env.HOST || '127.0.0.1';
 const YAHOO = 'https://query1.finance.yahoo.com';
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';

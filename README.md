@@ -34,6 +34,7 @@ npm start
 Open `http://127.0.0.1:8787` in your browser.
 
 Change the port with `PORT`, for example `PORT=9000 npm start`.
+The server listens on `127.0.0.1` by default. A host needs `HOST=0.0.0.0`.
 
 ## What the data server does
 
@@ -65,6 +66,32 @@ Yahoo Finance is not an official product for commercial use, and some exchanges 
 For a paid product, use a licensed market data provider.
 
 If the data server is not running, the app shows a warning banner and falls back to demo data.
+
+## Put the app online (Render)
+
+GitHub Pages cannot host this app. Pages serves files only, and this app needs the Node data server.
+Use Render. It runs Node and gives you a public URL. The free plan is enough.
+
+The file `render.yaml` already holds the settings. Render reads it, so you do not type commands.
+
+1. Open render.com and sign in with your GitHub account.
+2. Choose **New** and then **Blueprint**.
+3. Pick the repo `mrbeast009.github.io` and click **Deploy**.
+4. Wait for the first build. It runs `npm ci && npm run build`, then `npm start`.
+5. Open the URL that Render shows you, for example `https://global-tape.onrender.com`.
+
+To make a Web Service by hand instead, use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm ci && npm run build` |
+| Start command | `npm start` |
+| Health check path | `/api/health` |
+| Environment variable | `HOST` = `0.0.0.0` |
+
+The host gives the port in `PORT`. The server already reads it.
+
+Free instances sleep after 15 minutes with no visitors. The next visit takes about 30 seconds to wake.
 
 ## Small notes
 

@@ -93,6 +93,27 @@ The host gives the port in `PORT`. The server already reads it.
 
 Free instances sleep after 15 minutes with no visitors. The next visit takes about 30 seconds to wake.
 
+## Put the app online (Vercel)
+
+Vercel does not keep a server running. It calls a short function for each request.
+So the server code is now in two layers:
+
+- `server/app.mjs`: the request handler. All the data work is here.
+- `server/index.mjs`: starts a normal server. Use it locally and on Render.
+- `api/index.mjs`: the Vercel function. It calls the handler in `server/app.mjs`.
+- `vercel.json`: tells Vercel to build with `npm run build`, serve `dist`, and send every `/api/*` request to the function.
+
+The steps:
+
+1. Open vercel.com and sign in with GitHub.
+2. Click **Add New** and then **Project**.
+3. Import the repo `mrbeast009.github.io` and keep the settings that Vercel finds. Then click **Deploy**.
+4. Open the URL that Vercel gives you, for example `https://mrbeast009-github-io.vercel.app`.
+
+You do not need an API key or an environment variable on Vercel.
+
+The memory cache works less well on Vercel, because Vercel may run several separate functions and each one has its own cache. A cold function calls Yahoo again. Render keeps one process, so its cache works better.
+
 ## Small notes
 
 - The data server does not reload when you change its code. Stop it and run `npm run dev` again.
